@@ -1,6 +1,6 @@
 # Resolução de Problemas com Grafos - O Grafo do Cavalo 3x3
 
-Link do Video Explicativo : 
+Link do Video Explicativo : https://youtu.be/6nm7wjk1XKQ
 
 Trabalho prático 2 desenvolvido para a disciplina de Teoria dos Grafos, orientado pelo **Prof. Me. Ricardo Carubbi**. O projeto consiste na modelagem dos movimentos de um cavalo em um tabuleiro de xadrez 3x3 utilizando grafos e a biblioteca `algs4`.
 
