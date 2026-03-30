@@ -1,74 +1,80 @@
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
         In in = new In("data/entrada.txt");
         Graph G = new Graph(in);
 
-        StdOut.println("Respostas Esperadas:\n");
+        System.out.println("Respostas Esperadas:\n");
 
-        // Lista de adjacencia
-        StdOut.println("Lista de adjacencia:");
+        // 1. Lista de adjacência
+        System.out.println("Lista de adjacência:");
         for (int v = 0; v < G.V(); v++) {
-            StdOut.print(v + ": ");
+            System.out.print(v + ": ");
             for (int w : G.adj(v)) {
-                StdOut.print(w + " ");
+                System.out.print(w + " ");
             }
-            StdOut.println();
+            System.out.println();
         }
-        StdOut.println();
+        System.out.println();
 
-        // Componentes conexas
+        // 2. Componentes conexas
         CC cc = new CC(G);
         int m = cc.count();
-        StdOut.println("Componentes conexas: " + m);
+        System.out.println("Componentes conexas: " + m);
 
-        Queue<Integer>[] components = (Queue<Integer>[]) new LinkedList[m];
+ 
+        ArrayList<ArrayList<Integer>> components = new ArrayList<>();
         for (int i = 0; i < m; i++) {
-            components[i] = new LinkedList<Integer>();
+            components.add(new ArrayList<>());
         }
+
         for (int v = 0; v < G.V(); v++) {
-            components[cc.id(v)].add(v);
+            components.get(cc.id(v)).add(v);
         }
 
         for (int i = 0; i < m; i++) {
-            StdOut.print("Vertices da componente " + i + ": ");
-            for (int v : components[i]) {
-                StdOut.print(v + " ");
+            System.out.print("Vértices da componente " + i + ": ");
+            for (int v : components.get(i)) {
+                System.out.print(v + " ");
             }
-            StdOut.println();
+            System.out.println();
         }
-        StdOut.println();
+        System.out.println();
 
 
         BreadthFirstPaths bfs = new BreadthFirstPaths(G, 0);
         int destino = 8;
-        if (bfs.hasPathTo(destino)) {
-            StdOut.println("Distancia minima entre as posicoes (0,0) e (2,2): " + bfs.distTo(destino));
-        } else {
-            StdOut.println("Distancia minima entre as posicoes (0,0) e (2,2): Nao ha caminho possivel.");
-        }
-        StdOut.println();
 
-        // Verifica ciclos
+        System.out.print("Distância mínima entre as posições (0,0) e (2,2): ");
+        if (bfs.hasPathTo(destino)) {
+            System.out.println(bfs.distTo(destino));
+        } else {
+            System.out.println("Não há caminho possível.");
+        }
+        System.out.println();
+
+        
         Cycle cycle = new Cycle(G);
-        StdOut.println("O grafo possui ciclo: " + (cycle.hasCycle() ? "Sim" : "Nao"));
+        System.out.print("O grafo possui ciclo: ");
 
         if (cycle.hasCycle()) {
-            StdOut.print("Um ciclo encontrado: ");
+            System.out.println("Sim");
+            System.out.print("Um ciclo encontrado: ");
             for (int v : cycle.cycle()) {
-                StdOut.print(v + " ");
+                System.out.print(v + " ");
             }
-            StdOut.println();
+            System.out.println();
+        } else {
+            System.out.println("Não");
         }
-        StdOut.println();
+        System.out.println();
 
-        // Complexidade
-        StdOut.println("Analise de complexidade do algoritmo de deteccao de ciclo (DFS):");
-        StdOut.println(
-                "- Tempo: O(V + E), pois o algoritmo de Busca em Profundidade visita cada vertice e cada aresta no maximo uma vez.");
-        StdOut.println(
-                "- Espaco: O(V), devido ao uso dos vetores auxiliares (marked e edgeTo) proporcionais ao numero de vertices, alem da pilha de chamadas da recursao.");
+
+        System.out.println("Análise de complexidade do algoritmo de detecção de ciclo (DFS):");
+        System.out.println(
+                "- Tempo: O(V + E), pois o algoritmo de Busca em Profundidade visita cada vértice e cada aresta no máximo uma vez.");
+        System.out.println(
+                "- Espaço: O(V), devido ao uso dos vetores auxiliares (marked e edgeTo) proporcionais ao número de vértices, além da pilha de chamadas da recursão.");
     }
 }
